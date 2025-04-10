@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-03-20 00:28+0600\n"
+"PO-Revision-Date: 2025-03-20 00:28+0600\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;_x;_ex;_n;_nx;_n_noop;_nx_noop;"
+"translate_nooped_plural;number_format_i18n;date_i18n;esc_html__;"
+"esc_html_x;esc_attr__;esc_attr_e;esc_attr_x;esc_html_e;_nx:4c,1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: includes/admin-questions.php:33
+msgid "Question deleted successfully!"
+msgstr ""
+
+#: includes/admin-questions.php:44
+msgid "All questions deleted successfully!"
+msgstr ""
+
+#: includes/admin-questions.php:64
+msgid "Question edited successfully!"
+msgstr ""
+
+#: includes/admin-questions.php:67
+msgid "No changes were made."
+msgstr ""
+
+#: includes/admin-questions.php:77
+msgid "Question added successfully!"
+msgstr ""
+
+#: includes/admin-questions.php:97
+msgid "Manage Questions"
+msgstr ""
+
+#: includes/admin-questions.php:101
+msgid "Write a new question:"
+msgstr ""
+
+#: includes/admin-questions.php:101
+msgid "Write a new question here"
+msgstr ""
+
+#: includes/admin-questions.php:102
+msgid "Add Question"
+msgstr ""
+
+#: includes/admin-questions.php:106
+msgid "No questions are available. Add a new question to get started!"
+msgstr ""
+
+#: includes/admin-questions.php:110
+msgid "Are you sure you want to delete all questions?"
+msgstr ""
+
+#: includes/admin-questions.php:112
+msgid "Delete All Questions"
+msgstr ""
+
+#: includes/admin-questions.php:124
+msgid "ID:"
+msgstr ""
+
+#: includes/admin-questions.php:125
+msgid "Question:"
+msgstr ""
+
+#: includes/admin-questions.php:129
+msgid "Edit Question"
+msgstr ""
+
+#: includes/admin-questions.php:131
+msgid "Edit"
+msgstr ""
+
+#: includes/admin-questions.php:132
+msgid "Are you sure you want to delete this question?"
+msgstr ""
+
+#: includes/admin-questions.php:132
+msgid "Delete"
+msgstr ""
+
+#: includes/admin-questions.php:146 includes/response.php:191
+msgid "« Previous"
+msgstr ""
+
+#: includes/admin-questions.php:147 includes/response.php:192
+msgid "Next »"
+msgstr ""
+
+#: includes/display-questions.php:25
+msgid "No questions available."
+msgstr ""
+
+#: includes/display-questions.php:42
+msgid "Character limit reached!"
+msgstr ""
+
+#: includes/display-questions.php:46
+msgid "Submit Response"
+msgstr ""
+
+#: includes/handle-responses.php:27
+msgid "Security check failed."
+msgstr ""
+
+#: includes/response.php:31
+msgid "ID"
+msgstr ""
+
+#: includes/response.php:32
+msgid "Question"
+msgstr ""
+
+#: includes/response.php:33
+msgid "Response"
+msgstr ""
+
+#: includes/response.php:34
+msgid "Submitted At"
+msgstr ""
+
+#: includes/response.php:73
+msgid "All responses deleted successfully!"
+msgstr ""
+
+#: includes/response.php:85
+msgid "Submission deleted successfully!"
+msgstr ""
+
+#: includes/response.php:110 includes/response.php:116
+msgid "User Responses"
+msgstr ""
+
+#: includes/response.php:111
+msgid "No responses found."
+msgstr ""
+
+#: includes/response.php:125
+msgid "Delete All Responses"
+msgstr ""
+
+#: includes/response.php:126
+msgid "Are you sure you want to delete all responses?"
+msgstr ""
+
+#: includes/response.php:138
+msgid "Download All Responses"
+msgstr ""
+
+#: includes/response.php:155
+msgid "Submission Time:"
+msgstr ""
+
+#: includes/response.php:160
+msgid "View Submission"
+msgstr ""
+
+#: includes/response.php:164
+msgid "Are you sure you want to delete this submission?"
+msgstr ""
+
+#: includes/response.php:166
+msgid "Delete Submission"
+msgstr ""
+
+#: includes/response.php:171
+msgid "Submission Details"
+msgstr ""

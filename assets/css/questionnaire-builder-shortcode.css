@@ -1,0 +1,30 @@
+/**
+ * Shortcode Stylesheet for Questionnaire Builder
+ *
+ * @package QuestionnaireBuilder
+ */
+
+.questionnairebuilder-label {
+    font-weight: bold ;
+    margin-bottom: 5px ;
+}
+
+.questionnairebuilder-textarea {
+    width: 100% ;
+    margin-bottom: 15px ;
+	resize: vertical;
+	border: 1px solid currentColor; 
+}
+
+.questionnairebuilder-submit-button {
+    margin-top: 15px ;
+    padding: 8px 12px;
+}
+
+.questionnairebuilder-character-limit-warning {
+    font-style: italic;
+    font-weight: bold;
+    display: none;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
