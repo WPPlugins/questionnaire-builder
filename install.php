@@ -33,6 +33,7 @@ function questionnairebuilder_install() {
 		question_id MEDIUMINT(9) NOT NULL,
 		question TEXT NOT NULL,
 		response TEXT NOT NULL,
+		email VARCHAR(255) NOT NULL DEFAULT '',
 		submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 		PRIMARY KEY (id)
 	) $charset_collate;";

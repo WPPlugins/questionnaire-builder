@@ -24,4 +24,6 @@ $table_questions = $wpdb->prefix . 'questionnairebuilder_questions';
 $wpdb->query("DROP TABLE IF EXISTS {$table_questions}");
 
 delete_option( 'questionnairebuilder_db_version' );
+delete_option( 'questionnairebuilder_enable_email' );
+
 ?>

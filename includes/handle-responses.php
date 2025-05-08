@@ -20,12 +20,30 @@ function questionnairebuilder_handle_responses() {
 
     $table_questions = $wpdb->prefix . 'questionnairebuilder_questions';
     $table_responses = $wpdb->prefix . 'questionnairebuilder_responses';
+	
+	$enable_email = get_option( 'questionnairebuilder_enable_email', 0 );
 
     if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['questionnairebuilder_submit_response'])) {
 
         if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'questionnairebuilder_submit_response_nonce')) {
             wp_die(esc_html__('Security check failed.', 'questionnaire-builder'));
         }
+        
+       
+    if ( $enable_email ) {
+    if ( ! empty( $_POST['questionnairebuilder_email'] ) ) {
+        $user_email = sanitize_email( wp_unslash( $_POST['questionnairebuilder_email'] ) );
+        if ( ! is_email( $user_email ) ) {
+            wp_die( esc_html__( 'Please enter a valid email address.', 'questionnaire-builder' ) );
+        }
+    } else {
+        wp_die( esc_html__( 'Email address is required.', 'questionnaire-builder' ) );
+    }
+} else {
+  
+    $user_email = '';
+}
+
 
         if (!empty($_POST['questionnairebuilder_response']) && is_array($_POST['questionnairebuilder_response'])) {
             $responses = array_map('sanitize_textarea_field', wp_unslash($_POST['questionnairebuilder_response']));
@@ -48,9 +66,10 @@ function questionnairebuilder_handle_responses() {
                                 'question_id'  => $question_id,
                                 'question'     => $question,
                                 'response'     => $response,
+                                'email'        => $user_email,
                                 'submitted_at' => current_time('mysql')
                             ],
-                            ['%d', '%s', '%s', '%s']
+                            ['%d', '%s', '%s', '%s', '%s']
                         );
                     }
                 }
@@ -61,5 +80,4 @@ function questionnairebuilder_handle_responses() {
         exit;
     }
 }
-
 ?>

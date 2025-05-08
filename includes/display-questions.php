@@ -24,12 +24,24 @@ function questionnairebuilder_display_questions($table_questions) {
     if (!$questions) {
         return '<p>' . esc_html__('No questions available.', 'questionnaire-builder') . '</p>';
     }
+	
+	$enable_email = get_option( 'questionnairebuilder_enable_email', 0 );
 
     ob_start();
     ?>
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="questionnaire-builder-form">
         <input type="hidden" name="action" value="questionnairebuilder_submit_response">
         <?php wp_nonce_field('questionnairebuilder_submit_response_nonce'); ?>
+		
+	<?php if ($enable_email): ?>
+    <label for="questionnairebuilder_email" class="questionnairebuilder-label">
+        <?php echo esc_html__('Your Email', 'questionnaire-builder'); ?>
+    </label>
+	
+    <input type="email" id="questionnairebuilder_email" name="questionnairebuilder_email" class="questionnairebuilder-email-field" required />
+	
+    <?php endif; ?>
+
 
         <?php foreach ($questions as $question): ?>
             <label for="questionnaire_response_<?php echo esc_attr($question->id); ?>" class="questionnairebuilder-label">
@@ -43,7 +55,13 @@ function questionnairebuilder_display_questions($table_questions) {
             </p>
         <?php endforeach; ?>
 
+
         <input type="submit" name="questionnairebuilder_submit_response" value="<?php echo esc_attr__('Submit Response', 'questionnaire-builder'); ?>" class="questionnairebuilder-submit-button" tabindex="0">
+		
+		<div id="questionnairebuilder-error-message" style="display:none; margin-bottom: 15px; color: red;"></div>
+
+
+		
     </form>
     <?php
     return ob_get_clean();

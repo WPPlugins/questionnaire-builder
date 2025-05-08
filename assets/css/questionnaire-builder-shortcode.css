@@ -4,20 +4,24 @@
  * @package QuestionnaireBuilder
  */
 
+.questionnaire-builder-form {
+    display: block;
+    width: 100%;
+}
+
 .questionnairebuilder-label {
     font-weight: bold ;
-    margin-bottom: 5px ;
+    margin-bottom: 1rem ;
 }
 
 .questionnairebuilder-textarea {
     width: 100% ;
-    margin-bottom: 15px ;
+    margin-bottom: 1rem;
 	resize: vertical;
-	border: 1px solid currentColor; 
 }
 
 .questionnairebuilder-submit-button {
-    margin-top: 15px ;
+    margin-top: 1rem;
     padding: 8px 12px;
 }
 
@@ -25,6 +29,16 @@
     font-style: italic;
     font-weight: bold;
     display: none;
-    margin-top: 5px;
+    margin-top: 1rem;
     font-size: 0.9em;
+}
+
+input#questionnairebuilder_email {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+div#questionnairebuilder-error-message{
+	padding-top:1rem;	
 }

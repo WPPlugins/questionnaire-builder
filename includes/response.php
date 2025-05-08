@@ -27,26 +27,29 @@ function questionnairebuilder_handle_download_responses() {
         header('Content-Disposition: attachment; filename="responses.csv"');
 
         $output = fopen('php://output', 'w');
-        fputcsv($output, [
-            __('ID', 'questionnaire-builder'), 
-            __('Question', 'questionnaire-builder'),
-            __('Response', 'questionnaire-builder'), 
-            __('Submitted At', 'questionnaire-builder')
-        ]);
+       fputcsv($output, [
+    __('ID', 'questionnaire-builder'), 
+    __('Email', 'questionnaire-builder'),
+    __('Question', 'questionnaire-builder'),
+    __('Response', 'questionnaire-builder'), 
+    __('Submitted At', 'questionnaire-builder')
+]);
+
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $responses = $wpdb->get_results("SELECT id, question, response, submitted_at 
-                                         FROM " . esc_sql($table_responses) . " 
-                                         ORDER BY submitted_at DESC, id ASC");
+        $responses = $wpdb->get_results("SELECT id, email, question, response, submitted_at 
+                                 FROM " . esc_sql($table_responses) . " 
+                                 ORDER BY submitted_at DESC, id ASC");
 
-        foreach ($responses as $response) {
-            fputcsv($output, [
-                $response->id, 
-                $response->question, 
-                $response->response, 
-                $response->submitted_at
-            ]);
-        }
+       foreach ($responses as $response) {
+    fputcsv($output, [
+        $response->id,
+        $response->email,
+        $response->question, 
+        $response->response, 
+        $response->submitted_at
+    ]);
+}
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
         fclose($output);
         exit;  
@@ -94,17 +97,18 @@ function questionnairebuilder_render_responses_page($table_questions, $table_res
     /* phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching */
     $total_submissions = $wpdb->get_var("SELECT COUNT(DISTINCT submitted_at) FROM " . esc_sql($table_responses));
     
-    /* phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching */
-    $responses = $wpdb->get_results(
-        $wpdb->prepare(
-            "SELECT id, question, response, submitted_at 
-             FROM " . esc_sql($table_responses) . " 
-             ORDER BY submitted_at DESC, id ASC
-             LIMIT %d OFFSET %d",
-            $per_page,
-            $offset
-        )
-    );
+   /* phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching */
+$responses = $wpdb->get_results(
+    $wpdb->prepare(
+        "SELECT id, question, response, email, submitted_at 
+         FROM " . esc_sql($table_responses) . " 
+         ORDER BY submitted_at DESC, id ASC
+         LIMIT %d OFFSET %d",
+        $per_page,
+        $offset
+    )
+);
+
 
     if (!$responses) {
         echo '<div class="wrap"><h2>' . esc_html__('User Responses', 'questionnaire-builder') . '</h2>';
@@ -171,6 +175,13 @@ function questionnairebuilder_render_responses_page($table_questions, $table_res
                 esc_html__('Submission Details', 'questionnaire-builder') . '</h1>';
         echo '<div class="questionnairebuilder-question-answer-container">';
         foreach ($group as $response) {
+			
+			 
+    if (!empty($response->email)) {
+        echo '<p><strong>' . esc_html__('Email Address:', 'questionnaire-builder') . '</strong> ' . 
+                esc_html($response->email) . '</p>';
+    }
+			
             echo '<h2 class="questionnairebuilder-response-question">' . 
                     esc_html($response->question) . '</h2>';
             echo '<h3 class="questionnairebuilder-response-answer">' . 

@@ -100,4 +100,5 @@
 .questionnairebuilder-response-answer {
     font-size: 1.2em !important;
     font-weight: normal !important;
+	overflow-wrap:break-word;
 }

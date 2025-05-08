@@ -14,12 +14,14 @@ function questionnairebuilder_version_update() {
     $installed_version = get_option( 'questionnairebuilder_db_version' );
 
     if ( ! $installed_version || version_compare( $installed_version, QUESTIONNAIREBUILDER_VERSION, '<' ) ) {
-        Questionnaire_Builder::get_instance()->questionnairebuilder_install_plugin();
+        Questionnaire_Builder::get_instance()->questionnairebuilder_install_plugin();       
+    }
+	
+	  if ( $installed_version !== QUESTIONNAIREBUILDER_VERSION ) {
         update_option( 'questionnairebuilder_db_version', QUESTIONNAIREBUILDER_VERSION );
     }
 }
 add_action( 'plugins_loaded', 'questionnairebuilder_version_update' );
-
 
 
 

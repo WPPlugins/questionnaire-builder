@@ -60,6 +60,7 @@ class Questionnaire_Builder {
         add_submenu_page('questionnairebuilder', 'Info', 'Info', 'manage_options', 'questionnairebuilder_how_to_use', [$this, 'questionnairebuilder_how_to_use_page']);
         add_submenu_page('questionnairebuilder', 'Questionnaire', 'Questionnaire', 'manage_options', 'questionnairebuilder_questions', [$this, 'questionnairebuilder_admin_page']);
         add_submenu_page('questionnairebuilder', 'Responses', 'Responses', 'manage_options', 'questionnairebuilder_responses', [$this, 'questionnairebuilder_responses_page']);
+		 add_submenu_page( 'questionnairebuilder', 'Settings', 'Settings', 'manage_options', 'questionnairebuilder_settings', [$this, 'questionnairebuilder_settings_page'] );
     }
 
     /**
@@ -98,6 +99,17 @@ class Questionnaire_Builder {
     public function questionnairebuilder_responses_page() {
         questionnairebuilder_render_responses_page($this->table_questions, $this->table_responses);
     }
+	
+	
+	/**
+     * Displays the settings page in the admin panel.
+     */
+    public function questionnairebuilder_settings_page() {
+    questionnairebuilder_settings_page();
+   }
+
+	
+	
 }
 
 Questionnaire_Builder::get_instance();
