@@ -11,6 +11,10 @@ if (!defined('ABSPATH')) {
     exit;// Exit if accessed directly
 }
 
+/**
+ * Display the settings page
+ */
+
 function questionnairebuilder_settings_page() {
     
     if ( isset( $_POST['questionnairebuilder_settings_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['questionnairebuilder_settings_nonce'] ) ), 'save_questionnairebuilder_settings' ) ) {

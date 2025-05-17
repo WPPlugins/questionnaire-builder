@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-05-07 13:55+0600\n"
+"POT-Creation-Date: 2025-05-15 00:06+0600\n"
 "PO-Revision-Date: 2025-03-20 00:28+0600\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,12 +17,12 @@ msgstr ""
 "esc_html_x;esc_attr__;esc_attr_e;esc_attr_x;esc_html_e;_nx:4c,1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: assets/js/questionnaire-builder.js:55
+#: assets/js/questionnaire-builder.js:50
 #: includes/handle-responses.php:40
 msgid "Email address is required."
 msgstr ""
 
-#: assets/js/questionnaire-builder.js:58
+#: assets/js/questionnaire-builder.js:53
 #: includes/handle-responses.php:37
 msgid "Please enter a valid email address."
 msgstr ""
@@ -111,20 +111,70 @@ msgstr ""
 msgid "No questions available."
 msgstr ""
 
-#: includes/display-questions.php:38
+#: includes/display-questions.php:68
 msgid "Your Email"
 msgstr ""
 
-#: includes/display-questions.php:54
+#: includes/display-questions.php:92
 msgid "Character limit reached!"
 msgstr ""
 
-#: includes/display-questions.php:59
+#: includes/display-questions.php:97
 msgid "Submit Response"
 msgstr ""
 
 #: includes/handle-responses.php:29
 msgid "Security check failed."
+msgstr ""
+
+#: includes/pro-settings.php:41
+msgid "Pro settings saved."
+msgstr ""
+
+#: includes/pro-settings.php:49
+msgid "Pro Settings"
+msgstr ""
+
+#: includes/pro-settings.php:55
+msgid "Maximum Characters Per Answer"
+msgstr ""
+
+#: includes/pro-settings.php:59
+msgid ""
+"Maximum number of characters allowed per answer. Default is 1000. "
+"Valid range: 1 to 10,000."
+msgstr ""
+
+#: includes/pro-settings.php:65
+msgid "Enable Custom Textarea Height"
+msgstr ""
+
+#: includes/pro-settings.php:68
+msgid "Enable"
+msgstr ""
+
+#: includes/pro-settings.php:74
+msgid "Textarea Height (in px)"
+msgstr ""
+
+#: includes/pro-settings.php:78
+msgid ""
+"Set a custom height for the textarea in pixels (between 100 and "
+"600)."
+msgstr ""
+
+#: includes/pro-settings.php:84
+msgid "Textarea Focus Background Color"
+msgstr ""
+
+#: includes/pro-settings.php:88
+msgid ""
+"Set a background color when textarea is focused. Leave blank to use "
+"theme default."
+msgstr ""
+
+#: includes/pro-settings.php:93
+msgid "Save Pro Settings"
 msgstr ""
 
 #: includes/response.php:31
@@ -199,22 +249,22 @@ msgstr ""
 msgid "Email Address:"
 msgstr ""
 
-#: includes/settings.php:22
+#: includes/settings.php:27
 msgid "Settings saved."
 msgstr ""
 
-#: includes/settings.php:30
+#: includes/settings.php:35
 msgid "Questionnaire Settings"
 msgstr ""
 
-#: includes/settings.php:37
+#: includes/settings.php:42
 msgid "Enable Email Field"
 msgstr ""
 
-#: includes/settings.php:41
+#: includes/settings.php:46
 msgid "Show an email field before displaying questions."
 msgstr ""
 
-#: includes/settings.php:47
+#: includes/settings.php:52
 msgid "Save Settings"
 msgstr ""

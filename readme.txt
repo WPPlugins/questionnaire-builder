@@ -1,10 +1,10 @@
 === Questionnaire Builder ===
-Contributors: samiur6688  
+Contributors: samiur6688  , freemius
 Tags: questionnaire, survey, form, feedback  
 Requires at least: 5.6  
 Tested up to: 6.8  
 Requires PHP: 7.2  
-Stable tag: 2.0.0  
+Stable tag: 2.1.1  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 Plugin URI: https://wordpress.org/plugins/questionnaire-builder
@@ -43,3 +43,10 @@ No, all questions must be answered before submission.
 * Added Settings page 
 * Updated JavaScript and CSS files
 * Improved version tracking
+
+= 2.1.0 =
+* Integrated Freemius SDK
+* Added missing domain path to the main plugin file and improved code comments
+
+= 2.1.1 =
+* Fixed a critical issue introduced in version 2.1.0
