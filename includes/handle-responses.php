@@ -76,8 +76,7 @@ function questionnairebuilder_handle_responses() {
             }
         }
 
-        wp_redirect(add_query_arg('questionnairebuilder_submitted', '1', wp_get_referer()));
+        wp_safe_redirect(add_query_arg('questionnairebuilder_submitted', '1', wp_get_referer()));
         exit;
     }
 }
-?>

@@ -153,4 +153,3 @@ function questionnairebuilder_admin_questions_page($table_questions)
 
     echo '</div>';
 }
-?>

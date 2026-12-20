@@ -25,4 +25,3 @@ function questionnairebuilder_info() {
           </ol>';
     echo '</div>';
 }
-?>

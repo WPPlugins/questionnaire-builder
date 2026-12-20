@@ -7,15 +7,20 @@
  *
  * @package QuestionnaireBuilder
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;// Exit if accessed directly
+}
+
 /**
  * Remove tables and options
  */
 function questionnairebuilder_uninstall_cleanup() {
     global $wpdb;
-    $table_responses = $wpdb->prefix . 'questionnairebuilder_responses';
+    $table_responses = esc_sql( $wpdb->prefix . 'questionnairebuilder_responses' );
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     $wpdb->query( "DROP TABLE IF EXISTS {$table_responses}" );
-    $table_questions = $wpdb->prefix . 'questionnairebuilder_questions';
+    $table_questions = esc_sql( $wpdb->prefix . 'questionnairebuilder_questions' );
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     $wpdb->query( "DROP TABLE IF EXISTS {$table_questions}" );
     delete_option( 'questionnairebuilder_db_version' );

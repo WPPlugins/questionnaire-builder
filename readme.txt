@@ -2,9 +2,9 @@
 Contributors: samiur6688  , freemius
 Tags: questionnaire, survey, form, feedback  
 Requires at least: 5.6  
-Tested up to: 6.8  
-Requires PHP: 7.2  
-Stable tag: 2.1.1  
+Tested up to: 7.2
+Requires PHP: 7.4  
+Stable tag: 2.1.2  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 Plugin URI: https://wordpress.org/plugins/questionnaire-builder
@@ -50,3 +50,9 @@ No, all questions must be answered before submission.
 
 = 2.1.1 =
 * Fixed a critical issue introduced in version 2.1.0
+
+= 2.1.2 =
+* Fixed JavaScript error when form is not present on the page
+* Improved Security
+* Updated Tested Upto
+* General code improvements

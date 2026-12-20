@@ -9,8 +9,7 @@
  * @package QuestionnaireBuilder
  */
 if ( !defined( 'ABSPATH' ) ) {
-    exit;
-    // Exit if accessed directly
+    exit;   // Exit if accessed directly
 }
 class Questionnaire_Builder {
     private static $instance = null;

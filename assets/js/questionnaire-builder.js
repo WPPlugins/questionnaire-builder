@@ -9,13 +9,16 @@
 const { __ } = wp.i18n;
 
 // Hide or show character limit message based on number of characters provided.
-document.querySelectorAll('.questionnaire-builder-form textarea[maxlength]').forEach((textarea) => {
+document.addEventListener('input', function (event) {
+    const textarea = event.target.closest('.questionnaire-builder-form textarea[maxlength]');
+    if (!textarea) return;
+
     const maxLength = textarea.getAttribute('maxlength');
     const warning = textarea.nextElementSibling;
 
-    textarea.addEventListener('input', function () {
-        warning.style.display = (this.value.length >= maxLength) ? 'block' : 'none';
-    });
+    if (!warning) return;
+
+    warning.style.display = (textarea.value.length >= maxLength) ? 'block' : 'none';
 });
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -31,10 +34,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Email validation check on form submit
-    const form = document.querySelector('.questionnaire-builder-form');
-    const messageDiv = document.getElementById('questionnairebuilder-error-message');
+    document.addEventListener('submit', function(event) {
 
-    form.addEventListener('submit', function(event) {
+        const form = event.target.closest('.questionnaire-builder-form');
+        if (!form) return;
+
+        const messageDiv = document.getElementById('questionnairebuilder-error-message');
+        if (!messageDiv) return;
+
         messageDiv.style.display = 'none';
         messageDiv.innerText = '';
 

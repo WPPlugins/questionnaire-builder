@@ -8,8 +8,7 @@
  * @package QuestionnaireBuilder
  */
 if ( !defined( 'ABSPATH' ) ) {
-    exit;
-    // Exit if accessed directly
+    exit;     // Exit if accessed directly
 }
 /**
  * Retrieve and display the questionnaire form for user responses.

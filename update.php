@@ -9,6 +9,10 @@
  * @package QuestionnaireBuilder
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;// Exit if accessed directly
+}
+
 
 function questionnairebuilder_version_update() {
     $installed_version = get_option( 'questionnairebuilder_db_version' );
@@ -22,8 +26,3 @@ function questionnairebuilder_version_update() {
     }
 }
 add_action( 'plugins_loaded', 'questionnairebuilder_version_update' );
-
-
-
-
-?>
